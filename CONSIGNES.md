@@ -37,7 +37,7 @@ Source : énoncé TP (modifié le vendredi 9 octobre 2026, 09:08).
 | Visualisations | OK | Distributions labels, métriques, confusion (notebook) |
 | MLflow | OK | Tracking params / metrics / artefacts (`spark_ml/tracking.py`) |
 | Notebook rendu | OK | `notebooks/01_spark_ml_cicids2017.ipynb` |
-| Démonstration | À faire (oral) | Voir `DEMO.md` — notebook + UI MLflow |
+| Démonstration | À faire (oral) | Présenter le notebook + UI MLflow |
 | Bonus Colab/RAPIDS | Documenté | Section optionnelle dans le notebook |
 
 ## Résultats de référence (validation locale)

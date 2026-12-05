@@ -8,7 +8,6 @@ Les consignes détaillées et la checklist sont dans [`CONSIGNES.md`](CONSIGNES.
 
 ```
 ├── CONSIGNES.md              # Énoncé + checklist conformité
-├── DEMO.md                   # Guide démo orale
 ├── dataset/
 │   ├── CICIDS2017.csv        # Source
 │   └── csv/                  # train / val / test + manifest
