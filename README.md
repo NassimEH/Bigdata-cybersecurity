@@ -8,19 +8,19 @@ Les consignes détaillées et la checklist sont dans [`CONSIGNES.md`](CONSIGNES.
 
 ```
 ├── CONSIGNES.md              # Énoncé + checklist conformité
-├── AGENTS.md                 # Mémoire agent / règles projet
+├── DEMO.md                   # Guide démo orale
 ├── dataset/
 │   ├── CICIDS2017.csv        # Source
 │   └── csv/                  # train / val / test + manifest
 ├── spark_ml/                 # Modules PySpark réutilisables
 ├── notebooks/
 │   └── 01_spark_ml_cicids2017.ipynb   # Notebook de démo (rendu)
-├── scripts/
-│   ├── split_to_csv.py
-│   └── run_spark_experiments.py
-├── artifacts/                # Figures & résumés (générés)
-└── mlruns/                   # Tracking MLflow (généré)
+└── scripts/
+    ├── split_to_csv.py
+    └── run_spark_experiments.py
 ```
+
+Les dossiers générés (`artifacts/`, `mlruns/`, `mlflow.db`, etc.) sont ignorés par Git.
 
 ## Prérequis
 

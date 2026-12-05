@@ -32,6 +32,7 @@ venv/
 
 # --- Internes agent / régénération locale ---
 AGENTS.md
+**/AGENTS.md
 scripts/_*.py
 
 # --- OS / IDE ---
