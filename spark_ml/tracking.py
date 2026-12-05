@@ -14,12 +14,12 @@ def setup_mlflow(
     tracking_uri: str = MLFLOW_TRACKING_URI,
     experiment_name: str = MLFLOW_EXPERIMENT,
 ) -> str:
-    """Configure le tracking URI et crée/récupère l'expérience. Retourne experiment_id."""
+    """Configure le tracking URI et active l'expérience. Retourne experiment_id."""
     mlflow.set_tracking_uri(tracking_uri)
-    client = MlflowClient()
-    exp = client.get_experiment_by_name(experiment_name)
+    mlflow.set_experiment(experiment_name)
+    exp = mlflow.get_experiment_by_name(experiment_name)
     if exp is None:
-        return client.create_experiment(experiment_name)
+        return MlflowClient().create_experiment(experiment_name)
     return exp.experiment_id
 
 
