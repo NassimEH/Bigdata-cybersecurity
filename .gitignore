@@ -32,9 +32,7 @@ venv/
 
 # --- Internes agent / régénération locale ---
 AGENTS.md
-scripts/_build_notebook.py
-scripts/_fix_notebook_tail.py
-scripts/_check_nb_status.py
+scripts/_*.py
 
 # --- OS / IDE ---
 .DS_Store
