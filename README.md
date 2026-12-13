@@ -50,7 +50,9 @@ python scripts\split_to_csv.py
 
 ## Données
 
-- Source : CICIDS2017 (~54 500 lignes après nettoyage, 77 features, 15 classes)
+- Dataset original : [CICIDS2017 (UNB CIC)](https://www.unb.ca/cic/datasets/ids-2017.html)
+- Dans ce dépôt : échantillon `dataset/CICIDS2017.csv` et splits `dataset/csv/` (train / val / test)
+- Volume après nettoyage : ~54 500 lignes, 77 features, 15 classes
 - Split stratifié 70 / 15 / 15 sur `Label` (seed 42)
 - `Label` n’est jamais utilisé comme feature
 - Colonne `is_attack` pour la classification binaire (0 = BENIGN, 1 = attaque)
