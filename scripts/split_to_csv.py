@@ -1,6 +1,4 @@
-"""
-Split CICIDS2017.csv en train/val/test stratifiés (anti-leakage).
-"""
+"""Découpe CICIDS2017.csv en train / val / test (split stratifié)."""
 
 from __future__ import annotations
 
@@ -28,7 +26,7 @@ def main() -> None:
     df = df.dropna().drop_duplicates().reset_index(drop=True)
     removed_null_dup = before - len(df)
 
-    # Rare classes (<3) go entirely to train for stratify safety
+    # Classes trop rares (< 3 lignes) : toutes dans le train (sinon stratify échoue)
     counts = df[TARGET_COL].value_counts()
     rare = set(counts[counts < 3].index.tolist())
     rare_df = df[df[TARGET_COL].isin(rare)]
@@ -84,10 +82,10 @@ def main() -> None:
         "rows_kept": len(df),
         "feature_columns": feature_cols,
         "target_columns": [TARGET_COL],
-        "anti_leakage_notes": [
-            "Null rows and exact duplicates removed before split.",
-            "Stratified split on Label with fixed seed.",
-            "Never use Label as a model feature.",
+        "notes": [
+            "Lignes nulles et doublons exacts retirés avant le split.",
+            "Split stratifié sur Label, seed fixe.",
+            "Label n'est pas une feature du modèle.",
         ],
         "splits": {
             name: {

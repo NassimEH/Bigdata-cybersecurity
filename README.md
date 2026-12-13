@@ -1,84 +1,65 @@
-# BigData Cybersecurity — Projet Spark ML
+# Détection d’intrusions avec Spark (CICIDS2017)
 
-TP individuel : cycle complet d’un projet ML avec **Apache Spark (PySpark / MLlib)** + **MLflow**, sur le dataset **CICIDS2017** (détection d’intrusions réseau).
+TP Spark : nettoyage et préparation des données avec PySpark, classification avec MLlib, suivi des expériences avec MLflow.
 
-Les consignes détaillées et la checklist sont dans [`CONSIGNES.md`](CONSIGNES.md).
-
-## Structure
+## Fichiers
 
 ```
-├── CONSIGNES.md              # Énoncé + checklist conformité
-├── dataset/
-│   ├── CICIDS2017.csv        # Source
-│   └── csv/                  # train / val / test + manifest
-├── spark_ml/                 # Modules PySpark réutilisables
-├── notebooks/
-│   └── 01_spark_ml_cicids2017.ipynb   # Notebook de démo (rendu)
-└── scripts/
-    ├── split_to_csv.py
-    └── run_spark_experiments.py
+dataset/CICIDS2017.csv
+dataset/csv/                 # train / val / test
+spark_ml/                    # nettoyage, pipelines MLlib, MLflow
+notebooks/01_spark_ml_cicids2017.ipynb
+scripts/split_to_csv.py
+scripts/run_spark_experiments.py
+Présentation.pdf
 ```
 
-Les dossiers générés (`artifacts/`, `mlruns/`, `mlflow.db`, etc.) sont ignorés par Git.
+Les dossiers générés (`artifacts/`, `mlruns/`, `mlflow.db`) ne sont pas versionnés.
 
 ## Prérequis
 
-- **JDK 11 ou 17** (`JAVA_HOME` défini)
+- JDK 11 ou 17 (`JAVA_HOME`)
 - Python 3.10+
 
 ```powershell
 pip install -r requirements.txt
 ```
 
-## Exécution
+## Lancer le projet
 
-### Notebook (recommandé pour la démo)
+Notebook :
 
 ```powershell
 python -m notebook notebooks\01_spark_ml_cicids2017.ipynb
 ```
 
-Puis exécuter toutes les cellules.  
-(Alternative : ouvrir le `.ipynb` directement dans Cursor.)
-
-### Script batch + UI MLflow
+Entraînement des 4 modèles + MLflow :
 
 ```powershell
 python scripts\run_spark_experiments.py
-mlflow ui --backend-store-uri sqlite:///mlflow.db
+python -m mlflow ui --backend-store-uri sqlite:///mlflow.db
 ```
 
-Puis ouvrir http://127.0.0.1:5000
+Ouvrir http://127.0.0.1:5000 puis **Model training** → expérience `cicids2017-spark-mllib` → **Runs**.
 
-### Regénérer les splits CSV
+Recréer les splits :
 
 ```powershell
 python scripts\split_to_csv.py
 ```
 
-## Dataset & anti-leakage
+## Données
 
-| Fichier | Contenu |
-|---------|---------|
-| `dataset/CICIDS2017.csv` | source brute |
-| `dataset/csv/train.csv` | 70 % (stratifié) |
-| `dataset/csv/val.csv` | 15 % |
-| `dataset/csv/test.csv` | 15 % |
+- Source : CICIDS2017 (~54 500 lignes après nettoyage, 77 features, 15 classes)
+- Split stratifié 70 / 15 / 15 sur `Label` (seed 42)
+- `Label` n’est jamais utilisé comme feature
+- Colonne `is_attack` pour la classification binaire (0 = BENIGN, 1 = attaque)
 
-- Nulls + doublons exacts retirés **avant** le split
-- Split stratifié sur `Label` (seed `42`)
-- `Label` = cible uniquement (jamais en feature)
-- Colonne dérivée `is_attack` pour les tâches binaires
+## Pipeline Spark
 
-## Pipeline ML (Spark)
-
-1. **Intégration** train/val/test → DataFrame unique (`split`)
-2. **Nettoyage** Spark (Inf→null, types, doublons, label binaire)
-3. **Features** : `StringIndexer` + `VectorAssembler` + `StandardScaler`
-4. **Modèles MLlib** : RandomForest, LogisticRegression (multi), RF + GBT (binaire)
-5. **MLflow** : params, métriques val/test, artefacts
-6. **Visualisations** : distributions, comparaison modèles, matrices de confusion
-
-## Bonus Colab / RAPIDS
-
-Section dédiée dans le notebook (optionnelle). Sur Colab : installer `pyspark` + `mlflow`, monter le drive, définir `PROJECT_ROOT`.
+1. Union train / val / test (colonne `split`)
+2. Nettoyage Spark (Inf, types, doublons, label binaire)
+3. `StringIndexer` (multiclasse) + `VectorAssembler` + `StandardScaler`
+4. Modèles MLlib : Random Forest, régression logistique, GBT
+5. MLflow : paramètres et métriques validation / test
+6. Graphiques : distributions, comparaison des modèles, matrices de confusion
